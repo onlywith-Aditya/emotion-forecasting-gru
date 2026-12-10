@@ -1,0 +1,70 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+.Python
+
+# ---------- Virtual environments ----------
+# Matches ".venv/", ".venv Project/" and any other venv folder name
+.venv*/
+venv*/
+env/
+ENV/
+pyvenv.cfg
+
+# ---------- Test / tool caches ----------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---------- Secrets ----------
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets.*
+
+# ---------- Data & model artefacts ----------
+# Keep the folders (via .gitkeep) but never the data itself
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.csv
+
+results/*
+results_synthetic/
+!results/.gitkeep
+
+*.keras
+*.h5
+*.joblib
+*.pkl
+
+# ---------- Jupyter ----------
+.ipynb_checkpoints/
+
+# ---------- TensorFlow / training ----------
+checkpoints/
+logs/
+wandb/
+runs/
+*.tensorboard
+events.out.tfevents.*
+
+# ---------- IDE / OS ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

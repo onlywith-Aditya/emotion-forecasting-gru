@@ -1,0 +1,37 @@
+# ---------------------------------------------------------------------------
+# Default configuration — matches the paper's stated pipeline.
+# ---------------------------------------------------------------------------
+seed: 42
+data_path: data/raw/daily_all_labels.csv
+results_dir: results
+
+data:
+  window_size: 7               # W in Eq. (ii) — 7-day sliding window
+  min_days_per_user: 8         # need at least W+1 consecutive days per user
+  split: user                  # 'user' → no user appears in two splits
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  low_thresh: 0.35             # affect_norm < low_thresh  → low bucket
+  high_thresh: 0.65            # affect_norm > high_thresh → high bucket
+  oversample_factor: 3         # duplicate extreme targets ×3
+  synthetic_persistence: false # true → reproduces paper's MAE (see README caveats)
+
+model:
+  units: 64                    # GRU layer 1 units; layer 2 uses units//2
+  dropout: 0.20
+  dense_1: 32
+  dense_2: 16
+
+train:
+  epochs: 80
+  batch_size: 32
+  learning_rate: 0.001
+  clip_norm: 1.0               # gradient clipping
+  early_stopping_patience: 15
+  lr_plateau_factor: 0.5
+  lr_plateau_patience: 8
+
+loss:
+  low_weight: 2.0              # w_i for y_i < low_thresh  (Eq. vii)
+  high_weight: 3.0             # w_i for y_i > high_thresh (Eq. vii)

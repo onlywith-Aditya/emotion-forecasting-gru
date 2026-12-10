@@ -1,0 +1,43 @@
+# ---------------------------------------------------------------------------
+# Reproduces the *reference implementation* used for the paper's reported
+# MAE = 0.0243. Differences from default.yaml:
+#   * random (not user-grouped) split
+#   * synthetic_persistence = true   → 600 constant 7-day sequences appended
+#   * separate results_dir so it doesn't overwrite the honest run
+#
+# See README "Reproducibility" section for why this matters.
+# ---------------------------------------------------------------------------
+seed: 42
+data_path: data/raw/daily_all_labels.csv
+results_dir: results_synthetic
+
+data:
+  window_size: 7
+  min_days_per_user: 8
+  split: random                # legacy behaviour of the reference implementation
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  low_thresh: 0.35
+  high_thresh: 0.65
+  oversample_factor: 3
+  synthetic_persistence: true  # ← the one line that changes the metric
+
+model:
+  units: 64
+  dropout: 0.20
+  dense_1: 32
+  dense_2: 16
+
+train:
+  epochs: 80
+  batch_size: 32
+  learning_rate: 0.001
+  clip_norm: 1.0
+  early_stopping_patience: 15
+  lr_plateau_factor: 0.5
+  lr_plateau_patience: 8
+
+loss:
+  low_weight: 2.0
+  high_weight: 3.0
